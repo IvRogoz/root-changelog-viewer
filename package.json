@@ -1,0 +1,99 @@
+{
+  "name": "changelog",
+  "displayName": "Changelog",
+  "description": "Shows only root CHANGELOG.md and treats any ### heading as a section.",
+  "version": "0.0.15",
+  "author": "IvRogoz",
+  "publisher": "local",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/IvRogoz/root-changelog-viewer"
+  },
+  "license": "UNLICENSED",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:changelogView",
+    "onCommand:changelog.refresh",
+    "onCommand:changelog.add",
+    "onCommand:changelog.addToSection",
+    "onCommand:changelog.goToLocation",
+    "onCommand:changelog.addToVersion"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "changelogContainer",
+          "title": "Changelog",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "changelogContainer": [
+        {
+          "id": "changelogView",
+          "name": "Changelog"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "changelog.refresh",
+        "title": "Refresh"
+      },
+      {
+        "command": "changelog.add",
+        "title": "Changelog: Add",
+        "icon": "media/add-light.svg"
+      },
+      {
+        "command": "changelog.addToSection",
+        "title": "Add Item",
+        "icon": "media/add-light.svg"
+      },
+      {
+        "command": "changelog.goToLocation",
+        "title": "Go To Changelog Location"
+      },
+      {
+        "command": "changelog.addToVersion",
+        "title": "Add To Version",
+        "icon": "media/add-light.svg"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "changelog.add",
+          "when": "view == changelogView",
+          "group": "navigation"
+        },
+        {
+          "command": "changelog.refresh",
+          "when": "view == changelogView",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "changelog.addToVersion",
+          "when": "view == changelogView && viewItem == version",
+          "group": "inline@1"
+        },
+        {
+          "command": "changelog.addToSection",
+          "when": "view == changelogView && viewItem == section",
+          "group": "inline@2"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+**/*.vsix
+.git/**
+.github/**
+.vscode/**
+node_modules/**
+*.log
+*.tmp
+*.af
